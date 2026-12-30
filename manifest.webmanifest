@@ -1,0 +1,14 @@
+{
+  "name": "India Customs Baggage & Gold Duty (2026 · CBIC)",
+  "short_name": "IN Customs 2026",
+  "description": "India 2026 CBIC Baggage Rules calculator: ₹75,000 / ₹25,000 GFA, 40g/20g weight-only gold jewellery, 18+ laptop exemption, 70% flat-panel TV, and 35% CTH 9803 BCD (0% SWS, 0% IGST).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

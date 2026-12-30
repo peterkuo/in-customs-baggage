@@ -1,0 +1,1409 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "in-customs-baggage",
+  "cases": [
+    {
+      "id": "in-01-resident-exact-75k-gfa",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5",
+        "S5:Annexure-B",
+        "S6:Regs3,5"
+      ],
+      "derivation": [
+        "GFA = 75,000.00 INR (7,500,000 paise); generalGoods = 75,000.00 -> dutiable = 0, duty = 0, GREEN_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "75000.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 7500000,
+        "dutiableGeneralPaise": 0,
+        "assessmentStatus": "CALCULATED",
+        "dutyCalculable": true,
+        "bcdInr": 0,
+        "swsInr": 0,
+        "igstInr": 0,
+        "totalDutyInr": 0,
+        "channel": "GREEN_CHANNEL"
+      }
+    },
+    {
+      "id": "in-02-resident-125k-excess-35pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5",
+        "S2:04/2026-Cus",
+        "S3:26/2016-Cus",
+        "S4:07/2025-Cus"
+      ],
+      "derivation": [
+        "125,000 - 75,000 = 50,000 dutiable; 50,000 * 35% = 17,500 BCD, 0 SWS, 0 IGST, RED_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "125000.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 7500000,
+        "dutiableGeneralPaise": 5000000,
+        "assessmentStatus": "CALCULATED",
+        "dutyCalculable": true,
+        "bcdInr": 17500,
+        "swsInr": 0,
+        "igstInr": 0,
+        "totalDutyInr": 17500,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-03-adult-laptop-over-and-above-gfa",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5Proviso3"
+      ],
+      "derivation": [
+        "18+ adult air/sea: laptop 150,000 exempt over & above 75,000 GFA -> 0 duty, GREEN_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "75000.00",
+        "laptopValueInr": "150000.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "isLaptopExemptEligible": true,
+        "laptopExemptPaise": 15000000,
+        "dutiableGeneralPaise": 0,
+        "totalDutyInr": 0,
+        "channel": "GREEN_CHANNEL"
+      }
+    },
+    {
+      "id": "in-04-minor-laptop-consumes-gfa",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5Proviso3"
+      ],
+      "derivation": [
+        "Age < 18: laptop 80,000 not exempt -> pool 20,000 + 80,000 = 100,000 - 75,000 = 25,000 * 35% = 8,750"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "0",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "20000.00",
+        "laptopValueInr": "80000.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "isLaptopExemptEligible": false,
+        "laptopExemptPaise": 0,
+        "totalGeneralPoolPaise": 10000000,
+        "dutiableGeneralPaise": 2500000,
+        "totalDutyInr": 8750,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-05-female-40g-weight-only-no-value-cap",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule6",
+        "S7:PIB2222384"
+      ],
+      "derivation": [
+        "Female resident >1yr abroad: 40g allowance, no rupee cap -> 40g worth 400,000 = 0 excess, 0 duty, GREEN_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "female",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "40.000",
+        "jewelleryValueInr": "400000.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "isJewelleryAllowanceEligible": true,
+        "jewelleryAllowanceMg": 40000,
+        "exemptJewelleryMg": 40000,
+        "excessJewelleryMg": 0,
+        "totalDutyInr": 0,
+        "channel": "GREEN_CHANNEL"
+      }
+    },
+    {
+      "id": "in-06-male-30g-excess-10g-confirmed-35pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule6",
+        "S5:Circular04-iv-c"
+      ],
+      "derivation": [
+        "Other resident >1yr: 20g free, 10g excess; 300,000 * (10/30) * 35% = 35,000"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "30.000",
+        "jewelleryValueInr": "300000.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "jewelleryAllowanceMg": 20000,
+        "exemptJewelleryMg": 20000,
+        "excessJewelleryMg": 10000,
+        "dutiableJewelleryDisplayPaise": 10000000,
+        "assessmentStatus": "CALCULATED",
+        "totalDutyInr": 35000,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-07-resident-under-1yr-no-jewellery-allowance",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule6",
+        "S5:Circular04-iv-b-i"
+      ],
+      "derivation": [
+        "Stay <=1yr: 0g Rule 6 allowance; 15g worth 150,000 * 35% = 52,500 (not offset against GFA)"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "female",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "15.000",
+        "jewelleryValueInr": "150000.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "isJewelleryAllowanceEligible": false,
+        "jewelleryAllowanceMg": 0,
+        "excessJewelleryMg": 15000,
+        "totalDutyInr": 52500,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-08-foreign-tourist-25k-gfa-plus-laptop",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5Proviso1,3",
+        "S5:Annexure-B"
+      ],
+      "derivation": [
+        "Foreign tourist: 25,000 GFA + 90,000 laptop exempt; 45,000 - 25,000 = 20,000 * 35% = 7,000"
+      ],
+      "input": {
+        "passengerCategory": "foreign_tourist",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "45000.00",
+        "laptopValueInr": "90000.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 2500000,
+        "laptopExemptPaise": 9000000,
+        "dutiableGeneralPaise": 2000000,
+        "totalDutyInr": 7000,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-09-foreigner-long-term-75k-gfa-no-rule6-jewellery",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule2-1-d,Rule5,Rule6",
+        "S5:Annexure-B"
+      ],
+      "derivation": [
+        "Foreigner non-tourist visa >6m: 75,000 GFA, laptop exempt, NOT eligible for Rule 6 -> 100,000 * 35% = 35,000"
+      ],
+      "input": {
+        "passengerCategory": "foreigner_long_term",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "female",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "75000.00",
+        "laptopValueInr": "100000.00",
+        "jewelleryGrams": "10.000",
+        "jewelleryValueInr": "100000.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 7500000,
+        "dutiableGeneralPaise": 0,
+        "isJewelleryAllowanceEligible": false,
+        "excessJewelleryMg": 10000,
+        "totalDutyInr": 35000,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-10-land-border-zero-gfa",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5Proviso2",
+        "S5:Circular04-x"
+      ],
+      "derivation": [
+        "Land border arrival: GFA = 0; 20,000 * 35% = 7,000, RED_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "land",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "20000.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 0,
+        "isLaptopExemptEligible": false,
+        "dutiableGeneralPaise": 2000000,
+        "totalDutyInr": 7000,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-11-crew-excess-restricted-review",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5Proviso3,Rule11-2",
+        "S5:Circular04-viii"
+      ],
+      "derivation": [
+        "Crew exceeding 2,500 limit with 50,000 laptop -> CREW_RESTRICTED_REVIEW, dutyCalculable=false, totalDutyInr=null, RED_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "crew",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "2500.00",
+        "laptopValueInr": "50000.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 250000,
+        "isLaptopExemptEligible": false,
+        "assessmentStatus": "CREW_RESTRICTED_REVIEW",
+        "dutyCalculable": false,
+        "totalDutyInr": null,
+        "channel": "RED_CHANNEL",
+        "totalGeneralPoolPaise": 250000,
+        "gfaUsedPaise": 250000,
+        "dutiableGeneralPaise": 0
+      }
+    },
+    {
+      "id": "in-12-flat-panel-tv-70pct-plus-unaccompanied-35pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Annexure-I-6,Rule10",
+        "S3:Para2-vi",
+        "S9:FinanceAct2025"
+      ],
+      "derivation": [
+        "TV 60,001 * 70% = 42,000.70 + unacc 10,000 * 35% = 3,500 -> exact 45,500.70 -> §154A = 45,501"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "flat_panel_lcd_led_plasma",
+        "generalGoodsInr": "50000.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "60001.00",
+        "unaccompaniedInr": "10000.00"
+      },
+      "expected": {
+        "gfaUsedPaise": 5000000,
+        "gfaRemainingPaise": 2500000,
+        "dutiableGeneralPaise": 0,
+        "tvRatePct": 70,
+        "assessmentStatus": "CALCULATED",
+        "totalDutyInr": 45501,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-13-sec154a-exact-50paise-half-up",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S8:Sec154A"
+      ],
+      "derivation": [
+        "Excess 10,010 * 35% = 3,503.50 -> exact 50 paise rounds up to 3,504"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "85010.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "dutiableGeneralPaise": 1001000,
+        "bcdInr": 3504,
+        "totalDutyInr": 3504,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-14-zero-double-rounding-paise-75004-49",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S8:Sec154A"
+      ],
+      "derivation": [
+        "75,004.49 - 75,000.00 = 4.49 * 35% = 1.5715 -> rounds half-up to 2 (NOT 1!)"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "75004.49",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "dutiableGeneralPaise": 449,
+        "totalDutyInr": 2,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-15-zero-double-rounding-jewellery-30g-100007",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule6",
+        "S8:Sec154A"
+      ],
+      "derivation": [
+        "100,007 * (10/30) * 35% = 11,667.4833... -> single §154A round = 11,667 (NOT 11,668!)"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "30.000",
+        "jewelleryValueInr": "100007.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "excessJewelleryMg": 10000,
+        "totalDutyInr": 11667,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-16-one-rupee-excess-zero-duty-still-red-channel",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S6:Regs3,5",
+        "S8:Sec154A"
+      ],
+      "derivation": [
+        "75,001 - 75,000 = 1 * 35% = 0.35 -> rounds to 0 duty, MUST STILL BE RED_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "75001.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "dutiableGeneralPaise": 100,
+        "totalDutyInr": 0,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-17-excess-jewellery-possible-concessional-review",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S10:45/2025-Cus"
+      ],
+      "derivation": [
+        "Excess 10g jewellery with possible_concessional_review -> SPECIAL_DUTY_REVIEW_REQUIRED, totalDutyInr=null, RED_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "possible_concessional_review",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "30.000",
+        "jewelleryValueInr": "300000.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "excessJewelleryMg": 10000,
+        "assessmentStatus": "SPECIAL_DUTY_REVIEW_REQUIRED",
+        "dutyCalculable": false,
+        "totalDutyInr": null,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-18-within-allowance-jewellery-even-if-concessional-selected",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule6"
+      ],
+      "derivation": [
+        "Within 40g female allowance -> 0 excess -> CALCULATED, 0 duty, GREEN_CHANNEL even if possible_concessional_review selected"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "female",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "possible_concessional_review",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "40.000",
+        "jewelleryValueInr": "500000.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "excessJewelleryMg": 0,
+        "assessmentStatus": "CALCULATED",
+        "dutyCalculable": true,
+        "totalDutyInr": 0,
+        "channel": "GREEN_CHANNEL"
+      }
+    },
+    {
+      "id": "in-19-tv-unconfirmed-customs-assessment-required",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Annexure-I-6",
+        "S3:Para2-vi"
+      ],
+      "derivation": [
+        "televisionType=unconfirmed with positive value -> CUSTOMS_ASSESSMENT_REQUIRED, dutyCalculable=false, totalDutyInr=null, RED_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "unconfirmed",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "40000.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "assessmentStatus": "CUSTOMS_ASSESSMENT_REQUIRED",
+        "dutyCalculable": false,
+        "totalDutyInr": null,
+        "channel": "RED_CHANNEL",
+        "tvRatePct": null
+      }
+    },
+    {
+      "id": "in-20-tv-other-eligible-35pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Annexure-I-6",
+        "S3:26/2016-Cus"
+      ],
+      "derivation": [
+        "other_eligible_35pct TV 40,000 * 35% = 14,000 (0% GFA)"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "other_eligible_35pct",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "40000.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "tvRatePct": 35,
+        "assessmentStatus": "CALCULATED",
+        "totalDutyInr": 14000,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-21-crew-within-2500-green-channel",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule11-2",
+        "S5:Annexure-B"
+      ],
+      "derivation": [
+        "Crew with 2,500 petty gifts, no laptop/jewellery/TV -> CALCULATED, 0 duty, GREEN_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "crew",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "2500.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 250000,
+        "dutiableGeneralPaise": 0,
+        "assessmentStatus": "CALCULATED",
+        "dutyCalculable": true,
+        "totalDutyInr": 0,
+        "channel": "GREEN_CHANNEL"
+      }
+    },
+    {
+      "id": "in-22-crew-2501-triggers-restricted-review",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule11-2",
+        "S5:Circular04-viii"
+      ],
+      "derivation": [
+        "Crew with 2,501 petty gifts -> exceeds 2,500 -> CREW_RESTRICTED_REVIEW, totalDutyInr=null, RED_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "crew",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "2501.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "dutiableGeneralPaise": 100,
+        "assessmentStatus": "CREW_RESTRICTED_REVIEW",
+        "dutyCalculable": false,
+        "totalDutyInr": null,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-23-infant-zero-gfa-dutiable-goods",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule2-1-e,Rule3,Rule5"
+      ],
+      "derivation": [
+        "Infant <= 2 yrs: GFA = 0; 10,000 new articles * 35% = 3,500"
+      ],
+      "input": {
+        "passengerCategory": "infant",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "0",
+        "passengerGender": "female",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "10000.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 0,
+        "isLaptopExemptEligible": false,
+        "dutiableGeneralPaise": 1000000,
+        "totalDutyInr": 3500,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-24-infant-zero-new-goods-green-channel",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule3"
+      ],
+      "derivation": [
+        "Infant with only used personal effects (0 new articles) -> 0 duty, GREEN_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "infant",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "0",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 0,
+        "totalDutyInr": 0,
+        "channel": "GREEN_CHANNEL"
+      }
+    },
+    {
+      "id": "in-25-foreign-tourist-exact-25k-green-channel",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5Proviso1"
+      ],
+      "derivation": [
+        "Foreign tourist exact 25,000 GFA -> 0 duty, GREEN_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "foreign_tourist",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "female",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "25000.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 2500000,
+        "dutiableGeneralPaise": 0,
+        "totalDutyInr": 0,
+        "channel": "GREEN_CHANNEL"
+      }
+    },
+    {
+      "id": "in-26-land-border-laptop-not-exempt",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5Proviso2",
+        "S5:Circular04-x"
+      ],
+      "derivation": [
+        "Land border: GFA=0, laptop 60,000 not exempt -> 60,000 * 35% = 21,000"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "land",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "60000.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 0,
+        "isLaptopExemptEligible": false,
+        "dutiableGeneralPaise": 6000000,
+        "totalDutyInr": 21000,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-27-female-50g-jewellery-10g-excess-confirmed-35pct",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule6",
+        "S5:Circular04-iv-c"
+      ],
+      "derivation": [
+        "Female >1yr: 40g free, 10g excess; 500,000 * (10/50) * 35% = 35,000"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "female",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "50.000",
+        "jewelleryValueInr": "500000.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "jewelleryAllowanceMg": 40000,
+        "exemptJewelleryMg": 40000,
+        "excessJewelleryMg": 10000,
+        "totalDutyInr": 35000,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-28-male-exact-20g-gold-green-channel",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule6"
+      ],
+      "derivation": [
+        "Male/other >1yr: exact 20g worth 220,000 -> 0 excess, 0 duty, GREEN_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "20.000",
+        "jewelleryValueInr": "220000.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "jewelleryAllowanceMg": 20000,
+        "exemptJewelleryMg": 20000,
+        "excessJewelleryMg": 0,
+        "totalDutyInr": 0,
+        "channel": "GREEN_CHANNEL"
+      }
+    },
+    {
+      "id": "in-29-unaccompanied-only-no-gfa",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule10",
+        "S3:TableRow2",
+        "S5:Circular04-vii-a"
+      ],
+      "derivation": [
+        "Unaccompanied 30,000 receives 0 GFA -> 30,000 * 35% = 10,500"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "30000.00"
+      },
+      "expected": {
+        "gfaUsedPaise": 0,
+        "dutiableUnaccompaniedPaise": 3000000,
+        "totalDutyInr": 10500,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-30-effective-date-commencement-2026-02-02",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-02-02",
+      "sourceRefs": [
+        "S1:Rule1-2"
+      ],
+      "derivation": [
+        "Exact statutory commencement date 2026-02-02: 125,000 - 75,000 = 50,000 * 35% = 17,500"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "125000.00",
+        "laptopValueInr": "85000.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 7500000,
+        "laptopExemptPaise": 8500000,
+        "totalDutyInr": 17500,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-31-effective-date-end-2026-12-31",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "S1:Rule1-2"
+      ],
+      "derivation": [
+        "End of 2026 review window 2026-12-31: 100,000 - 75,000 = 25,000 * 35% = 8,750"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "100000.00",
+        "laptopValueInr": "0.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "dutiableGeneralPaise": 2500000,
+        "totalDutyInr": 8750,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-32-combined-general-jewellery-tv-unaccompanied-single-round",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rules5,6,10,Annexure-I",
+        "S8:Sec154A",
+        "S9:FinanceAct2025"
+      ],
+      "derivation": [
+        "General excess 10,000*35%=3,500 + Jewellery 30g/100,007 excess 10g*35%=11,667.4833... + Flat TV 50,000*70%=35,000 + Unacc 10,000*35%=3,500 -> exact sum 53,667.4833... -> single §154A = 53,667"
+      ],
+      "input": {
+        "passengerCategory": "resident_or_indian_origin",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "1",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "flat_panel_lcd_led_plasma",
+        "generalGoodsInr": "85000.00",
+        "laptopValueInr": "100000.00",
+        "jewelleryGrams": "30.000",
+        "jewelleryValueInr": "100007.00",
+        "televisionValueInr": "50000.00",
+        "unaccompaniedInr": "10000.00"
+      },
+      "expected": {
+        "laptopExemptPaise": 10000000,
+        "dutiableGeneralPaise": 1000000,
+        "excessJewelleryMg": 10000,
+        "tvRatePct": 70,
+        "assessmentStatus": "CALCULATED",
+        "totalDutyInr": 53667,
+        "channel": "RED_CHANNEL"
+      }
+    },
+    {
+      "id": "in-33-crew-laptop-under-2500-no-gfa-consumption",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-cbic-baggage-2026",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:Rule5Proviso3,Rule11-2",
+        "S5:Circular04-viii"
+      ],
+      "derivation": [
+        "Crew declaring 0 general goods and 2,499 laptop -> laptop does not consume 2,500 petty-gift GFA (gfaUsedPaise=0, totalGeneralPoolPaise=0), triggers CREW_RESTRICTED_REVIEW + RED_CHANNEL"
+      ],
+      "input": {
+        "passengerCategory": "crew",
+        "arrivalMode": "air_or_sea",
+        "isAdult18Plus": "1",
+        "passengerGender": "other",
+        "stayedAbroadOver1Year": "0",
+        "jewelleryDutyRegime": "standard_35pct_confirmed",
+        "televisionType": "none",
+        "generalGoodsInr": "0.00",
+        "laptopValueInr": "2499.00",
+        "jewelleryGrams": "0.000",
+        "jewelleryValueInr": "0.00",
+        "televisionValueInr": "0.00",
+        "unaccompaniedInr": "0.00"
+      },
+      "expected": {
+        "gfaPaise": 250000,
+        "isLaptopExemptEligible": false,
+        "totalGeneralPoolPaise": 0,
+        "gfaUsedPaise": 0,
+        "gfaRemainingPaise": 250000,
+        "dutiableGeneralPaise": 0,
+        "assessmentStatus": "CREW_RESTRICTED_REVIEW",
+        "dutyCalculable": false,
+        "totalDutyInr": null,
+        "channel": "RED_CHANNEL"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,25,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "5000000000",
+      "extra": [
+        [
+          "75000.00",
+          7500000
+        ],
+        [
+          "75004.49",
+          7500449
+        ],
+        [
+          "50000000.00",
+          5000000000
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "IN-CUSTOMS-BAGGAGE-AMOUNT: Strict INR paise parser (2 decimals, ungrouped, unsigned, 0..50,000,000.00 INR)"
+    },
+    "fields": {
+      "generalGoodsField": {
+        "field": "generalGoodsInr",
+        "outputId": "totalDutyInr",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "125000.00",
+          17500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "50000000.01",
+            null
+          ],
+          [
+            "1,25,000.00",
+            null
+          ]
+        ],
+        "basis": "General new goods value in INR (0.00..50,000,000.00 INR)"
+      },
+      "laptopField": {
+        "field": "laptopValueInr",
+        "outputId": "laptopExemptPaise",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "150000.00",
+          15000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "50000000.01",
+            null
+          ]
+        ],
+        "basis": "1st new laptop value in INR (Rule 5 Proviso 3, 18+ non-crew air/sea exempt)"
+      },
+      "jewelleryGramsField": {
+        "field": "jewelleryGrams",
+        "outputId": "excessJewelleryMg",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "0.000",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.000",
+            null
+          ],
+          [
+            "10.000",
+            null
+          ],
+          [
+            "10000.001",
+            null
+          ]
+        ],
+        "basis": "New jewellery weight in grams (3 decimals mg precision, paired with positive value)"
+      },
+      "televisionValueField": {
+        "field": "televisionValueInr",
+        "outputId": "dutiableTelevisionPaise",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "0.00",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "50000.00",
+            null
+          ]
+        ],
+        "basis": "Television value in INR (Annexure-I 0% GFA; paired with televisionType)"
+      },
+      "unaccompaniedField": {
+        "field": "unaccompaniedInr",
+        "outputId": "totalDutyInr",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "10000.00",
+          21000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "50000000.01",
+            null
+          ]
+        ],
+        "basis": "Unaccompanied baggage dutiable value in INR (Rule 10 / CBD-II, 0% GFA, 35% BCD)"
+      }
+    },
+    "boundaries": {
+      "gfa75000Boundary": {
+        "field": "generalGoodsInr",
+        "outputId": "totalDutyInr",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "74999.00",
+          0
+        ],
+        "at": [
+          "75000.00",
+          0
+        ],
+        "after": [
+          "75004.49",
+          2
+        ],
+        "basis": "₹75,000.00 General Free Allowance boundary (Rule 5, Baggage Rules 2026) and §154A nearest-rupee rounding"
+      },
+      "sec154aHalfUpBoundary": {
+        "field": "generalGoodsInr",
+        "outputId": "totalDutyInr",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "85009.00",
+          3503
+        ],
+        "at": [
+          "85010.00",
+          3504
+        ],
+        "after": [
+          "85011.00",
+          3504
+        ],
+        "basis": "Customs Act §154A exact 50-paise half-up boundary (₹85,010 -> ₹3,503.50 -> ₹3,504)"
+      }
+    }
+  }
+}

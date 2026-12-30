@@ -1,0 +1,64 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "IN-CUSTOMS-BAGGAGE-AMOUNT: Strict INR paise parser (2 decimals, ungrouped, unsigned, 0..50,000,000.00 INR)",
+      "regional": true
+    },
+    "generalGoodsField": {
+      "kind": "field",
+      "basis": "General new goods value in INR (0.00..50,000,000.00 INR)",
+      "regional": true
+    },
+    "laptopField": {
+      "kind": "field",
+      "basis": "1st new laptop value in INR (Rule 5 Proviso 3, 18+ non-crew air/sea exempt)",
+      "regional": true
+    },
+    "jewelleryGramsField": {
+      "kind": "field",
+      "basis": "New jewellery weight in grams (3 decimals mg precision, paired with positive value)",
+      "regional": true
+    },
+    "televisionValueField": {
+      "kind": "field",
+      "basis": "Television value in INR (Annexure-I 0% GFA; paired with televisionType)",
+      "regional": true
+    },
+    "unaccompaniedField": {
+      "kind": "field",
+      "basis": "Unaccompanied baggage dutiable value in INR (Rule 10 / CBD-II, 0% GFA, 35% BCD)",
+      "regional": true
+    },
+    "gfa75000Boundary": {
+      "kind": "boundary",
+      "basis": "₹75,000.00 General Free Allowance boundary (Rule 5, Baggage Rules 2026) and §154A nearest-rupee rounding",
+      "regional": true
+    },
+    "sec154aHalfUpBoundary": {
+      "kind": "boundary",
+      "basis": "Customs Act §154A exact 50-paise half-up boundary (₹85,010 -> ₹3,503.50 -> ₹3,504)",
+      "regional": true
+    }
+  }
+}

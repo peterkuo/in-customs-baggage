@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "印度 2026 CBIC 國際旅客行李、黃金飾品與超額關稅試算（Baggage Rules, 2026：₹75,000／₹25,000／₹2,500 GFA、40g／20g 純重量珠寶免稅、18+ 單筆電免稅、70% 平面電視、35% CTH 9803 BCD + 0% SWS + 0% IGST、§154A 單次四捨五入與紅綠線判定）之印英雙語桌機雙欄、手機觸控與 A4 列印",
+      "reason": "國際旅客入境印度機場前手機即時核對紅綠線與 ATITHI 申報，並支援桌機規劃與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "in-customs-baggage-2026",
+      "name": "選擇旅客身分、入境方式（空海／陸路）、是否滿 18 歲、旅外是否逾 1 年與性別，輸入一般新物品、筆電、珠寶重量與價值、電視類型與價值及分運行李，即時試算 2026 CBIC 應繳關稅與紅綠線申報並匯出 CSV／A4",
+      "sources": ["devices"],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 52px，首屏即見 2026 預估關稅、紅綠線徽章與 GFA／筆電／珠寶關鍵指標",
+          "fallback": "保留完整欄位輸入、四組預設情境與純文字複製區",
+          "reason": "旅客抵達印度國際機場過關前以手機即時檢視免稅額與紅綠線"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整欄位對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果與明細、右輸入雙欄一屏收盡，支援鍵盤操作、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄分頁，保留全部功能",
+          "reason": "桌面瀏覽器行前試算與列印 ATITHI 申報核對表"
+        }
+      ]
+    }
+  ]
+}

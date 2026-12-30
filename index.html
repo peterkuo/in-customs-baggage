@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="hi-IN" data-region="IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="भारत 2026 CBIC बैगेज नियम कैलकुलेटर: ₹75,000 / ₹25,000 GFA, 40g/20g भार-आधारित गोल्ड ज्वेलरी भत्ता, 18+ लैपटॉप छूट, 70% फ़्लैट-पैनल टीवी और 35% CTH 9803 BCD (0% SWS, 0% IGST) — 100% ऑफ़लाइन।">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="India Customs Baggage &amp; Gold Duty Calculator (2026 · CBIC)">
+  <meta property="og:description" content="Exact BigInt calculator for India Baggage Rules, 2026 (Notif. 14/2026-Cus N.T.): ₹75,000/₹25,000 GFA, 40g/20g weight-only jewellery, 18+ laptop, 70% flat-panel TV, and 35% CTH 9803 BCD (0% SWS).">
+  <title>भारत कस्टम्स बैगेज व गोल्ड ड्यूटी (2026 · CBIC)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="IN">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M12 7v10"/></svg>
+          <strong id="appTitle" data-text="appTitle">भारत कस्टम्स बैगेज व गोल्ड ड्यूटी</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">IN · 2026 · CBIC</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="भाषा अंग्रेज़ी में बदलें" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="पूर्ववत करें (Undo)" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="पुनः करें (Redo)" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="ऐप लिंक साझा करें" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="सहायता, आधिकारिक स्रोत और स्टोरेज" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">सूचना: 2026 की समीक्षा तिथि पूरी हो गई है। कृपया cbic.gov.in पर नवीनतम बैगेज नियम जांचें।</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">सहेजा गया डेटा लोड नहीं हो सका या अपूर्ण है। डिफ़ॉल्ट मान सक्रिय हैं।</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">स्टोरेज रीसेट करें</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">अप्रत्याशित त्रुटि। कृपया रीसेट करें या पेज पुनः लोड करें।</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">रीसेट</button>
+    </div>
+
+    <div class="mobile-tabs" role="tablist" aria-label="कैलकुलेटर अनुभाग" data-aria-label="ariaMobileTabs">
+      <button id="tabBtnResult" type="button" role="tab" class="tab-btn is-active" data-tab="result" aria-selected="true" aria-controls="panelResult" tabindex="0" data-text="tabResult">परिणाम</button>
+      <button id="tabBtnInput" type="button" role="tab" class="tab-btn" data-tab="input" aria-selected="false" aria-controls="panelInput" tabindex="-1" data-text="tabInput">विवरण</button>
+      <button id="tabBtnDetail" type="button" role="tab" class="tab-btn" data-tab="detail" aria-selected="false" aria-controls="panelDetail" tabindex="-1" data-text="tabDetail">ब्यौरा</button>
+    </div>
+
+    <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section id="panelResult" class="card hero-card" role="tabpanel" aria-labelledby="tabBtnResult" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">अनुमानित कस्टम्स ड्यूटी (CTH 9803 · 2026)</span>
+          <span id="statusPill" class="status-pill" data-status="warn">रेड चैनल · ड्यूटी देय</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">₹&nbsp;17,500</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">BCD ₹ 17,500 · SWS ₹ 0 · IGST ₹ 0 · कर-योग्य ₹ 50,000</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDeclaredLabel">कुल घोषित मूल्य</span>
+            <div class="bar-track"><span id="barDeclaredFill" class="bar-fill"></span></div>
+            <strong id="barDeclaredVal" class="bar-val num" dir="ltr">₹&nbsp;2,10,000</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barExemptLabel">शुल्क-मुक्त छूट</span>
+            <div class="bar-track"><span id="barExemptFill" class="bar-fill is-winner"></span></div>
+            <strong id="barExemptVal" class="bar-val num accent-text" dir="ltr">₹&nbsp;1,60,000</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDutiableLabel">कर-योग्य मूल्य</span>
+            <div class="bar-track"><span id="barDutiableFill" class="bar-fill is-warn"></span></div>
+            <strong id="barDutiableVal" class="bar-val num" dir="ltr">₹&nbsp;50,000</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDutyLabel">कस्टम्स ड्यूटी</span>
+            <div class="bar-track"><span id="barDutyFill" class="bar-fill is-net"></span></div>
+            <strong id="barDutyVal" class="bar-val num" dir="ltr">₹&nbsp;17,500</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiGfaLabel">सामान्य शुल्क-मुक्त भत्ता (GFA)</span>
+            <strong id="gfaOut" class="num accent-text" dir="ltr">₹&nbsp;75,000</strong>
+            <small id="gfaSub" class="cell-sub num" dir="ltr">उपयोग: ₹ 75,000 · शेष: ₹ 0</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiLaptopLabel">लैपटॉप छूट (18+ वर्ष)</span>
+            <strong id="laptopOut" class="num accent-text" dir="ltr">₹&nbsp;85,000</strong>
+            <small id="laptopSub" class="cell-sub num" dir="ltr">नियम 5 · GFA के अतिरिक्त</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiJewelLabel">आभूषण भत्ता (नियम 6 · भार आधारित)</span>
+            <strong id="jewelOut" class="num" dir="ltr">0 g</strong>
+            <small id="jewelSub" class="cell-sub num" dir="ltr">सीमा: 0 g · अतिरिक्त: 0 g</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDutyBreakLabel">BCD / SWS / IGST (CTH 9803)</span>
+            <strong id="dutyBreakOut" class="num" dir="ltr">₹&nbsp;17,500</strong>
+            <small id="dutyBreakSub" class="cell-sub num" dir="ltr">35% BCD · 0% SWS · 0% IGST</small>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">सारांश कॉपी करें</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV डाउनलोड</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">A4 प्रिंट</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">साझा करें</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">परिदृश्य शामिल करें</button>
+        </div>
+      </section>
+
+      <section id="panelDetail" class="card detail-card" role="tabpanel" aria-labelledby="tabBtnDetail" data-panel="detail" aria-live="polite">
+        <div class="compare-head">
+          <strong data-text="compareTitle">कस्टम्स मूल्यांकन विवरण (बैगेज नियम 2026)</strong>
+          <span class="trace-tag"><span data-text="traceLabel">सक्रिय नियम</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+        </div>
+        <table class="detail-table">
+          <tbody>
+            <tr>
+              <td data-text="rowGfaLabel">स्वीकार्य GFA (वायु/समुद्र बनाम भूमि सीमा)</td>
+              <td id="rowGfaOut" class="num" dir="ltr">₹&nbsp;75,000</td>
+            </tr>
+            <tr>
+              <td data-text="rowGeneralDutiableLabel">कर-योग्य सामान्य सामान (35% BCD)</td>
+              <td id="rowGeneralDutiableOut" class="num" dir="ltr">₹&nbsp;50,000</td>
+            </tr>
+            <tr>
+              <td data-text="rowLaptopExemptLabel">1 नया लैपटॉप / नोटपैड छूट (नियम 5)</td>
+              <td id="rowLaptopExemptOut" class="num" dir="ltr">₹&nbsp;85,000</td>
+            </tr>
+            <tr>
+              <td data-text="rowJewelAllowanceLabel">नियम 6 आभूषण छूट (40g महिला / 20g अन्य)</td>
+              <td id="rowJewelAllowanceOut" class="num" dir="ltr">0 g</td>
+            </tr>
+            <tr>
+              <td data-text="rowJewelExcessLabel">अतिरिक्त आभूषण अनुमानित मूल्य (आनुपातिक)</td>
+              <td id="rowJewelExcessOut" class="num" dir="ltr">₹&nbsp;0</td>
+            </tr>
+            <tr>
+              <td data-text="rowTvLabel">टेलीविज़न (Annexure-I · 0% GFA)</td>
+              <td id="rowTvOut" class="num" dir="ltr">₹&nbsp;0 (0%)</td>
+            </tr>
+            <tr>
+              <td data-text="rowUnaccLabel">अनअकम्पनीड बैगेज (CBD-II · 35% BCD)</td>
+              <td id="rowUnaccOut" class="num" dir="ltr">₹&nbsp;0</td>
+            </tr>
+            <tr>
+              <td data-text="rowChannelLabel">अनुशंसित एयरपोर्ट चैनल (ATITHI / CBD-I)</td>
+              <td id="rowChannelOut" class="num" dir="ltr">RED_CHANNEL</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+      </section>
+
+      <section id="panelInput" class="card input-card" role="tabpanel" aria-labelledby="tabBtnInput" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">यात्री श्रेणी, सामान, आभूषण व टीवी विवरण</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">रीसेट</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="उदाहरण परिदृश्य" data-aria-label="ariaPresets">
+          <button id="presetResidentBtn" type="button" class="chip-btn is-active" data-text="presetResident">भारतीय निवासी + लैपटॉप</button>
+          <button id="presetFemaleGoldBtn" type="button" class="chip-btn" data-text="presetFemaleGold">महिला 40g गोल्ड (₹0)</button>
+          <button id="presetFlatTvBtn" type="button" class="chip-btn" data-text="presetFlatTv">फ़्लैट-पैनल टीवी (70%)</button>
+          <button id="presetTouristBtn" type="button" class="chip-btn" data-text="presetTourist">विदेशी पर्यटक (₹25k)</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="catLabel">यात्री श्रेणी (नियम 5 व 11)</span>
+            <select id="passengerCategoryIn">
+              <option value="resident_or_indian_origin" data-text="catResident">भारतीय निवासी / NRI / OCI (₹75,000 GFA)</option>
+              <option value="foreigner_long_term" data-text="catForeignLong">दीर्घकालिक गैर-पर्यटक वीज़ा विदेशी (&gt;6 माह · ₹75,000)</option>
+              <option value="foreign_tourist" data-text="catForeignTourist">विदेशी पर्यटक (₹25,000 GFA)</option>
+              <option value="crew" data-text="catCrew">नियमित क्रू सदस्य (₹2,500 उपहार सीमा)</option>
+              <option value="infant" data-text="catInfant">शिशु (≤ 2 वर्ष · ₹0 GFA)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="modeLabel">आगमन का माध्यम</span>
+            <select id="arrivalModeIn">
+              <option value="air_or_sea" data-text="modeAirSea">वायु या समुद्री मार्ग (सभी देश समान)</option>
+              <option value="land" data-text="modeLand">भूमि सीमा (Land Border · ₹0 GFA)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="adultLabel">आयु 18 वर्ष या अधिक? (लैपटॉप छूट)</span>
+            <select id="isAdult18PlusIn">
+              <option value="1" data-text="yesOpt">हाँ (18+ वर्ष)</option>
+              <option value="0" data-text="noOpt">नहीं (&lt; 18 वर्ष)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="generalGoodsLabel">नया सामान्य सामान (₹ · 1st लैपटॉप व टीवी के अलावा)</span>
+            <input id="generalGoodsIn" type="text" inputmode="decimal" autocomplete="off" value="125000.00">
+          </label>
+          <label class="field">
+            <span data-text="laptopLabel">1 नया लैपटॉप / नोटपैड मूल्य (₹ · 18+ हेतु अलग छूट)</span>
+            <input id="laptopValueIn" type="text" inputmode="decimal" autocomplete="off" value="85000.00">
+          </label>
+        </div>
+
+        <details class="sub-section" open>
+          <summary data-text="jewelSectionTitle">आभूषण (नियम 6 — 2026 में केवल भार सीमा, मूल्य सीमा समाप्त)</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="genderLabel">लिंग (नियम 6 आभूषण भार सीमा)</span>
+              <select id="passengerGenderIn">
+                <option value="other" data-text="genderOther">पुरुष / अन्य (20 ग्राम)</option>
+                <option value="female" data-text="genderFemale">महिला (40 ग्राम)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="stay1YrLabel">विदेश में प्रवास &gt; 1 वर्ष? (नियम 6)</span>
+              <select id="stayedAbroadOver1YearIn">
+                <option value="0" data-text="stayNo">नहीं (≤ 1 वर्ष)</option>
+                <option value="1" data-text="stayYes">हाँ (&gt; 1 वर्ष विदेश प्रवास)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="jewelGramsLabel">नए आभूषण का भार (ग्राम, जैसे 30.000)</span>
+              <input id="jewelleryGramsIn" type="text" inputmode="decimal" autocomplete="off" value="0.000">
+            </label>
+            <label class="field">
+              <span data-text="jewelValueLabel">नए आभूषण का कुल मूल्य (₹)</span>
+              <input id="jewelleryValueIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field span-2">
+              <span data-text="jewelRegimeLabel">अतिरिक्त आभूषण ड्यूटी व्यवस्था</span>
+              <select id="jewelleryDutyRegimeIn">
+                <option value="standard_35pct_confirmed" data-text="jewelRegimeStd">मानक 35% सुनिश्चित (जड़ाऊ / &lt;6 माह / INR भुगतान)</option>
+                <option value="possible_concessional_review" data-text="jewelRegimeConc">संभावित रियायती दर समीक्षा (45/2025-Cus · ≥6 माह · FX)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <details class="sub-section">
+          <summary data-text="tvUnaccSectionTitle">टेलीविज़न (Annexure-I) व अनअकम्पनीड बैगेज (CBD-II)</summary>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="tvTypeLabel">टेलीविज़न प्रकार (0% GFA)</span>
+              <select id="televisionTypeIn">
+                <option value="none" data-text="tvNone">कोई टीवी नहीं</option>
+                <option value="flat_panel_lcd_led_plasma" data-text="tvFlatPanel">फ़्लैट-पैनल LCD / LED / Plasma (70% BCD)</option>
+                <option value="other_eligible_35pct" data-text="tvOther35">अन्य पात्र टीवी (35% BCD · 26/2016-Cus)</option>
+                <option value="unconfirmed" data-text="tvUnconfirmed">अनिश्चित (कस्टम्स मूल्यांकन आवश्यक)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="tvValueLabel">टेलीविज़न मूल्य (₹)</span>
+              <input id="televisionValueIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field">
+              <span data-text="unaccLabel">अनअकम्पनीड बैगेज कर-योग्य मूल्य (₹ · CBD-II · 35%)</span>
+              <input id="unaccompaniedIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+    <div class="dialog-head">
+      <strong id="helpDialogTitle" data-text="helpTitle">सहायता, 2026 आधिकारिक स्रोत व लोकल स्टोरेज</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="closeBtn">बंद करें</button>
+    </div>
+    <div class="dialog-body">
+      <div class="storage-controls">
+        <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">इस ब्राउज़र में इनपुट सहेजें</button>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">सहेजा गया डेटा हटाएं</button>
+      </div>
+      <h3 data-text="sourcesTitle">आधिकारिक 2026 CBIC विधिक स्रोत</h3>
+      <p data-text="sourcesBody"></p>
+      <!-- web:install -->
+      <h3 data-text="updates">अपडेट और ऑफ़लाइन प्रति</h3>
+      <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">अपडेट जांचें</button>
+      <p data-text="browserUpdates">यह वेब ऐप ऑफ़लाइन उपयोग के लिए अपडेट स्वतः सहेजता है।</p>
+      <p id="updateStatus" class="muted" role="status"></p>
+      <a id="offline" class="btn-secondary" href="./offline.html" download="in-customs-baggage-offline.html" data-text="offlineLink">ऑफ़लाइन HTML डाउनलोड करें</a>
+      <p data-text="downloadHelp">SHA-256 CSP के साथ एकल फ़ाइल — इंटरनेट के बिना चलता है।</p>
+      <details id="versions" hidden>
+        <summary>Versions</summary>
+        <p id="versionNotice"></p>
+        <p id="activeVersion"></p>
+        <ul id="pastVersions"></ul>
+        <a id="allVersions" href="./history/">All versions</a>
+      </details>
+      <!-- /web:install -->
+      <p class="license-row">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=in-customs-baggage" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">पूर्ववत</button>
+  </div>
+</body>
+</html>
