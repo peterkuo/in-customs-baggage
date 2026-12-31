@@ -10,7 +10,7 @@
   <meta property="og:title" content="India Customs Baggage &amp; Gold Duty Calculator (2026 · CBIC)">
   <meta property="og:description" content="Exact BigInt calculator for India Baggage Rules, 2026 (Notif. 14/2026-Cus N.T.): ₹75,000/₹25,000 GFA, 40g/20g weight-only jewellery, 18+ laptop, 70% flat-panel TV, and 35% CTH 9803 BCD (0% SWS).">
   <title>भारत कस्टम्स बैगेज व गोल्ड ड्यूटी (2026 · CBIC)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-Jtu6Y1+HZgyKI1xlgcAfd3kh98fbp6qjM8BwonnfydE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-OdXp6qtTaH4FiuuQR9IZ9M9L/L7JJIbPgAHn2iFdRW0=' 'sha256-GdJ03uTkZK3CMHohQZY4hgltPRDRzg9N/X6+iTaFWoQ=' 'sha256-fqSPOJTtbE7cRTcbM2BQAbwakTA+UqRLcs3f7WMYSm0='; style-src 'sha256-dU4BGZjJj8TwNYibrjxBroQYYPVM8habFqkFoVMtvW0='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-Jtu6Y1+HZgyKI1xlgcAfd3kh98fbp6qjM8BwonnfydE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-OdXp6qtTaH4FiuuQR9IZ9M9L/L7JJIbPgAHn2iFdRW0=' 'sha256-GdJ03uTkZK3CMHohQZY4hgltPRDRzg9N/X6+iTaFWoQ=' 'sha256-fqSPOJTtbE7cRTcbM2BQAbwakTA+UqRLcs3f7WMYSm0='; style-src 'sha256-MTRNJc8fQCJ01W2/9VKuwoNIKSksChWrDzx2q2RTWoE='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -584,6 +584,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .field.span-2 { grid-column: span 1; }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   main { width: 100%; max-width: none; }
@@ -909,7 +930,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">पूर्ववत</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
