@@ -130,7 +130,8 @@ const messages = {
     errOutOfWindow: 'चयनित तिथि 2026 बैगेज नियम अवधि (2026-02-02 से 2026-12-31) से बाहर है।',
     errCorruptStorage: 'सहेजा गया लोकल डेटा अमान्य है। कृपया स्टोरेज रीसेट करें।',
     errInvalidHash: 'साझा किए गए URL में अमान्य परिदृश्य पैरामीटर हैं।',
-    author: "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।"
+    author: "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    shareApp: "यह ऐप शेयर करें"
   },
   en: {
     appTitle: 'India Customs Baggage & Gold Duty',
@@ -261,7 +262,8 @@ const messages = {
     errOutOfWindow: 'Evaluation date is outside the 2026 Baggage Rules window (2026-02-02 to 2026-12-31).',
     errCorruptStorage: 'Saved browser data is invalid or incomplete. Please reset storage.',
     errInvalidHash: 'The shared link contains invalid scenario parameters.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
