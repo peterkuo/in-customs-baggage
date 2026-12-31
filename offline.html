@@ -10,7 +10,7 @@
   <meta property="og:title" content="India Customs Baggage &amp; Gold Duty Calculator (2026 · CBIC)">
   <meta property="og:description" content="Exact BigInt calculator for India Baggage Rules, 2026 (Notif. 14/2026-Cus N.T.): ₹75,000/₹25,000 GFA, 40g/20g weight-only jewellery, 18+ laptop, 70% flat-panel TV, and 35% CTH 9803 BCD (0% SWS).">
   <title>भारत कस्टम्स बैगेज व गोल्ड ड्यूटी (2026 · CBIC)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yh7KFCRuR/r3s2iHEBYLh+rMrixnOxNyskItk1yRPDE=' 'sha256-NmgklVSbxKNxNEyuWoFwdc4J3YRL8ow8QSOC/uyGFA4=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-OdXp6qtTaH4FiuuQR9IZ9M9L/L7JJIbPgAHn2iFdRW0=' 'sha256-GdJ03uTkZK3CMHohQZY4hgltPRDRzg9N/X6+iTaFWoQ=' 'sha256-fqSPOJTtbE7cRTcbM2BQAbwakTA+UqRLcs3f7WMYSm0='; style-src 'sha256-dU4BGZjJj8TwNYibrjxBroQYYPVM8habFqkFoVMtvW0='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-Jtu6Y1+HZgyKI1xlgcAfd3kh98fbp6qjM8BwonnfydE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-OdXp6qtTaH4FiuuQR9IZ9M9L/L7JJIbPgAHn2iFdRW0=' 'sha256-GdJ03uTkZK3CMHohQZY4hgltPRDRzg9N/X6+iTaFWoQ=' 'sha256-fqSPOJTtbE7cRTcbM2BQAbwakTA+UqRLcs3f7WMYSm0='; style-src 'sha256-dU4BGZjJj8TwNYibrjxBroQYYPVM8habFqkFoVMtvW0='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -873,6 +873,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <h3 data-text="sourcesTitle">आधिकारिक 2026 CBIC विधिक स्रोत</h3>
       <p data-text="sourcesBody"></p>
     <p data-text="fixedVersion"></p>
+      <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <p class="license-row">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
         <span>·</span>
@@ -908,7 +909,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">पूर्ववत</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1042,7 +1043,8 @@ const messages = {
     errTvPair: 'टेलीविज़न का प्रकार और मूल्य (₹) एक-दूसरे के अनुरूप होने चाहिए।',
     errOutOfWindow: 'चयनित तिथि 2026 बैगेज नियम अवधि (2026-02-02 से 2026-12-31) से बाहर है।',
     errCorruptStorage: 'सहेजा गया लोकल डेटा अमान्य है। कृपया स्टोरेज रीसेट करें।',
-    errInvalidHash: 'साझा किए गए URL में अमान्य परिदृश्य पैरामीटर हैं।'
+    errInvalidHash: 'साझा किए गए URL में अमान्य परिदृश्य पैरामीटर हैं।',
+    author: "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।"
   },
   en: {
     appTitle: 'India Customs Baggage & Gold Duty',
@@ -1172,7 +1174,8 @@ const messages = {
     errTvPair: 'Television type and value (₹) must match (select a type when value > 0, or set value to 0).',
     errOutOfWindow: 'Evaluation date is outside the 2026 Baggage Rules window (2026-02-02 to 2026-12-31).',
     errCorruptStorage: 'Saved browser data is invalid or incomplete. Please reset storage.',
-    errInvalidHash: 'The shared link contains invalid scenario parameters.'
+    errInvalidHash: 'The shared link contains invalid scenario parameters.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 

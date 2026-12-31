@@ -129,7 +129,8 @@ const messages = {
     errTvPair: 'टेलीविज़न का प्रकार और मूल्य (₹) एक-दूसरे के अनुरूप होने चाहिए।',
     errOutOfWindow: 'चयनित तिथि 2026 बैगेज नियम अवधि (2026-02-02 से 2026-12-31) से बाहर है।',
     errCorruptStorage: 'सहेजा गया लोकल डेटा अमान्य है। कृपया स्टोरेज रीसेट करें।',
-    errInvalidHash: 'साझा किए गए URL में अमान्य परिदृश्य पैरामीटर हैं।'
+    errInvalidHash: 'साझा किए गए URL में अमान्य परिदृश्य पैरामीटर हैं।',
+    author: "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।"
   },
   en: {
     appTitle: 'India Customs Baggage & Gold Duty',
@@ -259,7 +260,8 @@ const messages = {
     errTvPair: 'Television type and value (₹) must match (select a type when value > 0, or set value to 0).',
     errOutOfWindow: 'Evaluation date is outside the 2026 Baggage Rules window (2026-02-02 to 2026-12-31).',
     errCorruptStorage: 'Saved browser data is invalid or incomplete. Please reset storage.',
-    errInvalidHash: 'The shared link contains invalid scenario parameters.'
+    errInvalidHash: 'The shared link contains invalid scenario parameters.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
